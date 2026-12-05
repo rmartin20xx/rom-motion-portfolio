@@ -23,7 +23,7 @@ Prior local tests used Chromium headless with offline external requests and embe
 - External screenshots, portrait and demo URLs were blocked and remain unverified.
 - Validate actual separate CSS/JS routing in the deployed site.
 - Actual print pagination and physical touch-device behavior not verified.
-- GitHub source upload and independent Netlify deployment pending.
+- Independent Netlify deployment and deployed routing validation pending.
 - Smoke tests do not constitute full accessibility certification, penetration testing or Lighthouse audit.
 
 These results describe the local V5 package, not a published website.

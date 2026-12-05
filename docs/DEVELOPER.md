@@ -31,4 +31,4 @@ Edit resume/index.html and css/resume.css. Preserve verified dates, name and con
 
 No third-party JavaScript libraries are bundled. Fonts use the system stack. The design is original and inspired by motion-oriented portfolios, not a clone of an Awwwards site.
 
-This guide describes the prepared V5 package; website source upload is pending.
+This guide describes the V5 source published in this independent repository.

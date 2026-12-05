@@ -10,7 +10,7 @@ An independent, Awwwards-inspired portfolio for Richard Oliver Martin, IT specia
 - Static HTML, CSS and JavaScript, with comments and separate files by responsibility.
 
 ## Publication status
-This repository has been created and project documentation is being published. The complete V5 website source is still in the prepared ZIP package and must be uploaded before deployment. Do not deploy this documentation-only state. Local smoke tests were completed on the prepared package; live verification remains pending.
+The V5 website source and documentation are included in this independent repository. Local smoke tests were completed on the prepared package; Netlify deployment and live verification remain pending.
 
 ## Expected project structure
 ```text
@@ -44,7 +44,7 @@ netlify.toml
 .gitignore
 ```
 
-## Local setup (after full source upload)
+## Local setup 
 Open index.html in a modern browser or serve the root with `python -m http.server 8000`. The résumé is at resume/index.html. Some screenshots, demos and the portrait reference the existing public portfolio.
 
 ## Documentation
