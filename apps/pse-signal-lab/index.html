@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSE Signal Lab</title>
+<meta name="description" content="Philippine stock forecasting and paper-trading simulator">
+<style>
+:root{color-scheme:dark;--bg:#0b101b;--panel:#111a2a;--line:#26334b;--muted:#a5b4cd;--ink:#f2f6ff;--teal:#54e2c4;--red:#ff9aa9;--amber:#ffce78;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}button,input,select{font:inherit}button,select,input{color:var(--ink);background:#0d1524;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),select:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}h1,h2,p{margin:0}h1{font-size:clamp(2.2rem,6vw,4.25rem);letter-spacing:-.055em;line-height:1.04}h2{font-size:1.14rem;letter-spacing:-.02em}.muted,small{color:var(--muted)}small{font-size:.86rem}p{line-height:1.55}header{border-bottom:1px solid var(--line)}.top,main{width:min(1180px,calc(100% - 2rem));margin:auto}.top{min-height:66px;display:flex;align-items:center;gap:12px;font-weight:750}.brand{display:grid;place-items:center;border-radius:8px;background:var(--teal);color:#05241d;width:31px;height:31px;font-weight:900}.top small{margin-left:auto;font-weight:500}.intro{padding:2.8rem 0 1.7rem;display:flex;justify-content:space-between;align-items:end;gap:1rem}.intro p{margin-top:.6rem}.card,.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px}.toolbar{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;padding:1rem}.toolbar label,.field{display:grid;gap:.35rem;font-size:.88rem;color:var(--muted)}.toolbar select{min-width:136px}.toolbar .spacer{flex:1}.primary{background:var(--teal);color:#062820;border-color:var(--teal);font-weight:750}.notice{color:var(--amber);font-size:.9rem;padding:.8rem .1rem}.grid{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:1rem;margin-bottom:1rem}.card{padding:1.15rem;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}.price{font-size:2.2rem;font-weight:760;margin-top:.75rem;letter-spacing:-.035em}.change{font-size:.95rem;margin-left:.6rem}.green{color:var(--teal)}.red{color:var(--red)}canvas{display:block;width:100%;height:224px;margin-top:.65rem}.segments{display:flex;gap:4px}.segments button{font-size:.83rem;padding:.35rem .51rem}.segments [aria-pressed=true]{background:#203953;color:var(--teal)}.forecast{display:flex;flex-direction:column;gap:1rem}.prob{font-size:clamp(2.8rem,7vw,4.25rem);line-height:1;color:var(--teal);font-weight:800;letter-spacing:-.065em}.meter{height:8px;background:#24334a;border-radius:99px;overflow:hidden}.meter>span{display:block;height:100%;background:var(--teal)}.model{border-top:1px solid var(--line);padding-top:.85rem;margin-top:auto}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:.65rem;margin:.95rem 0}.stat{background:#0d1524;border:1px solid #21314a;border-radius:9px;padding:.65rem}.stat strong{display:block;margin-top:.25rem;font-size:1.16rem}.form-row{display:flex;gap:.55rem;align-items:end;flex-wrap:wrap;margin-top:.75rem}.field input{max-width:105px}.log{margin-top:.75rem;padding-left:1.2rem;color:var(--muted);font-size:.88rem}.log li{margin:.33rem 0}.error{color:var(--red)}details{padding:.8rem 0 2rem;color:var(--muted)}details p{margin:.55rem 0}summary{cursor:pointer;color:var(--ink)}a{color:var(--teal)}.datebar{margin-top:.45rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.intro{padding-top:2rem}.toolbar .spacer{display:none}.top small{font-size:.75rem}}@media(max-width:360px){.top small{display:none}.card{padding:.85rem}canvas{height:192px}}
+
+.workspace-panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.workspace-panels .card{display:flex;flex-direction:column;gap:.65rem}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left}
+th,td{padding:.55rem .45rem;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
+td button{padding:.22rem .4rem;color:var(--teal)}.sync{margin:0 0 1rem}.sync form{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}
+.sync .field input{max-width:none;width:min(240px,75vw)}.sync p{font-size:.88rem}.top a{color:var(--muted);font-size:.85rem;text-decoration:none}
+.score-example{border:1px solid var(--line);border-radius:10px;padding:.75rem;display:grid;gap:.45rem;background:#0d1524}.score-example h3{margin:0;font-size:.95rem}.score-example p{font-size:.88rem}.score-example button{justify-self:start;font-size:.88rem}
+@media(max-width:850px){.workspace-panels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="brand" aria-hidden="true">∿</span> PSE Signal Lab <a href="../../#work">Portfolio</a><small>Philippine Stock Exchange · PHP</small></div></header>
+<main>
+<section class="intro"><div><h1>PSE Signal Lab</h1><p class="muted">Forecasts, backtests, and simulated trades from daily stock data.</p></div></section>
+<div class="toolbar">
+<label for="ticker">Ticker<select id="ticker"></select></label>
+<label for="fee">Fee per side (%)<input id="fee" type="number" min="0" max="10" step="0.01" value="0.30"></label>
+<span class="spacer"></span>
+<button id="template">Get CSV template</button><button id="import" class="primary">Import price data</button>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+</div>
+<p id="dataNote" class="notice" role="status"></p>
+<p id="importError" class="error" role="alert" hidden></p>
+<section class="card sync">
+<h2>Sync daily PSE prices</h2>
+<form id="syncForm" autocomplete="off">
+<label class="field">Your EODHD API key<input id="apiKey" type="password" autocomplete="off" maxlength="128" required></label>
+<button class="primary" id="syncButton">Sync JFC, BDO and SM</button>
+</form>
+<p class="muted">Uses 3 API calls per sync. Your key is sent to EODHD through this app and cleared after submission. <a href="https://eodhd.com/pricing/" target="_blank" rel="noopener">Get a personal-use key</a></p>
+<p id="syncStatus" class="muted" role="status"></p>
+</section>
+<div class="workspace-panels">
+<section class="card"><h2>Watchlist</h2><div class="table-wrap"><table>
+<thead><tr><th>Ticker</th><th>Close</th><th>Change</th><th>Chance up</th><th>Last session</th><th>Source</th></tr></thead>
+<tbody id="watchlist"></tbody></table></div></section>
+<section class="card" id="prediction-scorecard"><h2>Prediction Scorecard</h2>
+<div class="score-example">
+<h3>Try an example · Synthetic prices</h3>
+<p class="muted">No API key needed. This example does not count toward recorded PSE accuracy.</p>
+<p id="demoForecast"></p>
+<button id="demoOutcomeButton" type="button" aria-controls="demoOutcome" aria-expanded="false">Reveal next session</button>
+<p id="demoOutcome" role="status"></p>
+</div>
+<h3 style="margin:0;font-size:.95rem">Recorded PSE forecasts</h3>
+<p id="scoreSummary" class="muted"></p>
+<div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Recorded for</th><th>Chance up</th><th>Outcome</th></tr></thead><tbody id="scorecard"></tbody></table></div>
+<small>Stores forecasts on this browser only when EODHD supplies the current Manila date’s completed session after 4 PM. Sync again after the next session to see the outcome.</small>
+</section>
+</div>
+<div class="grid">
+<section class="card"><div class="heading"><h2 id="priceTitle">Daily close</h2><div class="segments" aria-label="Chart period"><button data-range="30">30 bars</button><button data-range="90" aria-pressed="true">90 bars</button><button data-range="0">All</button></div></div>
+<p class="price"><span id="close"></span><span id="change" class="change"></span></p>
+<canvas id="chart" role="img" aria-label="Historical closing prices"></canvas><p id="chartDates" class="muted datebar"></p></section>
+<section class="card forecast"><h2>Next-session forecast</h2><div><div id="prob" class="prob"></div><small>Model estimate of a higher closing price</small></div><div class="meter" aria-hidden="true"><span id="meter"></span></div><p id="forecastDate" class="muted"></p><small class="model">Logistic model using recent returns, the 20-session average, daily price range, and relative volume.</small></section>
+</div>
+<div class="grid">
+<section class="card"><h2>Walk-forward backtest</h2><div id="backtestStats" class="stats"></div><p id="backtestInfo" class="muted"></p></section>
+<section class="card"><div class="heading"><h2>Paper trading</h2><button id="startReplay">Start replay</button></div><div id="paper"></div><p id="paperMessage" class="muted" role="status"></p></section>
+</div>
+<details><summary>CSV format and calculation details</summary>
+<p>Use at least 100 consecutive completed sessions per ticker, ordered by date or in reverse. Required headers are <code>date,open,high,low,close,volume</code>. Add a <code>ticker</code> column for multiple stocks. Dates use YYYY-MM-DD and prices use PHP. For splits, use consistently adjusted OHLC prices.</p>
+<p>Forecasts compare the next close with the current close. After 60 observations, the backtest tests each forecast in order and learns its outcome only after the session ends. The simulated strategy buys at the next open when the forecast is at least 55%, then sells at the close. Buy-and-hold starts at the first tested open and exits at the last tested close. Both use the entered fee per side. The starting 0.30% is an editable illustration. Dividends, spreads, fill limits, and broker minimums are excluded.</p>
+<p>Replay starts with ₱100,000 in virtual cash. An order fills at the next available bar’s open when you advance one session. It uses whole shares, the entered fee, and the replay ticker only. Replay and imported history are held for the current browser session.</p>
+<p><a href="https://www.pse.com.ph/data-products/" target="_blank" rel="noopener">PSE market data products</a></p></details>
+</main>
+<script>
+'use strict';
+const scoreKey = 'pse-signal-lab.forecasts.v1';
+const marketDay = () => new Intl.DateTimeFormat('sv-SE', {
+  timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'
+}).format(new Date());
+const marketHour = () => Number(new Intl.DateTimeFormat('en-GB',{
+  timeZone:'Asia/Manila',hour:'2-digit',hourCycle:'h23'
+}).format(new Date()));
+const el = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
+const pct = value => (100 * value).toFixed(1) + '%';
+const clamp = (value,low,high) => Math.max(low,Math.min(high,value));
+function avg(values){return values.reduce((sum,value) => sum + value,0) / values.length;}
+function demo(start,seed){
+  const bars = [];
+  const random = () => {seed = (Math.imul(seed,1664525) + 1013904223) >>> 0; return seed / 4294967296;};
+  let prior = start;
+  const date = new Date(Date.UTC(2024,0,2));
+  while(bars.length < 250){
+    if(date.getUTCDay() !== 0 && date.getUTCDay() !== 6){
+      const open = prior * (1 + (random() - .5) * .025);
+      const close = Math.max(start / 3,open * (1 + (random() - .47 + .09 * Math.sin(bars.length / 11)) * .054));
+      bars.push({date:date.toISOString().slice(0,10),open,close,high:Math.max(open,close)*1.008,low:Math.min(open,close)*.992,volume:Math.floor(200000 + random() * 1900000)});
+      prior = close;
+    }
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return bars;
+}
+function features(bars,i){
+  const today = bars[i];
+  const window = bars.slice(i - 19,i + 1);
+  return [1,clamp((today.close / bars[i - 1].close - 1)*25,-4,4),clamp((today.close / bars[i - 5].close - 1)*12,-4,4),clamp((today.close / avg(window.map(bar => bar.close)) - 1)*10,-4,4),clamp((today.high - today.low) / today.close * 15,-4,4),clamp(Math.log((today.volume + 1)/(avg(window.map(bar => bar.volume)) + 1)),-4,4)];
+}
+function analyze(bars,fee){
+  const weights = [0,0,0,0,0,0];
+  let equity = 1,peak = 1,drawdown = 0,hits = 0,count = 0,trades = 0,up = 0,baselineHits = 0;
+  const first = 79;
+  const signatures = bars.map((_,i) => i < 19 ? null : features(bars,i));
+  const probability = input => 1 / (1 + Math.exp(-weights.reduce((sum,value,j) => sum + value*input[j],0)));
+  for(let i = 19;i < bars.length - 1;i++){
+    const input = signatures[i];
+    const p = probability(input);
+    const next = bars[i + 1];
+    const actual = Number(next.close > bars[i].close);
+    if(i >= first){
+      hits += Number(Number(p >= .5) === actual);
+      baselineHits += Number(Number(up * 2 >= i - 19) === actual);
+      count++;
+      if(p >= .55){
+        equity *= next.close * (1 - fee) / (next.open * (1 + fee));
+        trades++;
+      }
+      peak = Math.max(peak,equity);
+      drawdown = Math.max(drawdown,1 - equity / peak);
+    }
+    up += actual;
+    for(let j = 0;j < weights.length;j++) weights[j] += .06*((actual - p)*input[j] - .01*weights[j]);
+  }
+  const last = bars.at(-1);
+  return {p:probability(signatures.at(-1)),accuracy:hits/count,baseline:baselineHits/count,net:equity-1,hold:last.close*(1-fee)/(bars[first+1].open*(1+fee))-1,drawdown,count,trades,start:bars[first+1].date,end:last.date};
+}
+function parseCsv(content,symbol){
+  const lines = content.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(line => line.trim());
+  const split = line => line.split(',').map(value => value.trim().replace(/^"([^"]*)"$/,'$1'));
+  const headers = split(lines.shift() || '').map(value => value.toLowerCase());
+  const keys = ['date','open','high','low','close','volume'];
+  if(keys.some(key => !headers.includes(key)) || new Set(headers).size !== headers.length) throw Error('Use the required CSV headers. Download the template for the format.');
+  const groups = new Map();
+  for(const [index,line] of lines.entries()){
+    const cells = split(line);
+    const field = key => cells[headers.indexOf(key)];
+    const date = field('date');
+    const stamp = Date.parse(date);
+    const ticker = (field('ticker') ?? symbol).toUpperCase();
+    const [open,high,low,close,volume] = keys.slice(1).map(key => field(key) ? Number(field(key)) : NaN);
+    if(cells.length !== headers.length || !/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(ticker) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10) !== date ||
+      [open,high,low,close].some(price => !Number.isFinite(price) || price <= 0 || price > 1e9) || !Number.isSafeInteger(volume) || volume < 0 || high < Math.max(open,close) || low > Math.min(open,close)) throw Error('Invalid date, ticker, price, or volume on data row ' + (index + 1) + '.');
+    if(!groups.has(ticker)) groups.set(ticker,[]);
+    groups.get(ticker).push({date,open,high,low,close,volume});
+  }
+  if(!groups.size) throw Error('Add at least 100 data rows.');
+  for(const [ticker,bars] of groups){
+    bars.sort((a,b) => a.date.localeCompare(b.date));
+    if(bars.length < 100) throw Error(ticker + ' needs at least 100 completed sessions.');
+    if(bars.some((bar,i) => i && bars[i-1].date === bar.date)) throw Error(ticker + ' contains duplicate dates.');
+  }
+  return groups;
+}
+const jfcDemo = demo(230,17);
+const datasets = new Map([['JFC',{bars:jfcDemo,sample:true}],['SM',{bars:demo(900,28),sample:true}],['BDO',{bars:demo(120,39),sample:true}]]);
+let ticker = 'JFC',range = 90,fee = .003,replay = null,visible = [],importError = '';
+function initScoreExample(){
+  // Hold out the next session: the forecast only uses bars through the cutoff.
+  const history = jfcDemo.slice(0,120);
+  const cutoff = history.at(-1);
+  const next = jfcDemo[history.length];
+  const p = analyze(history,0).p;
+  const higher = next.close > cutoff.close;
+  const prediction = p >= .5 ? 'higher' : 'flat or lower';
+  const match = (p >= .5) === higher;
+  el('demoForecast').textContent = 'Sample JFC · ' + cutoff.date + ' close: ' + money(cutoff.close) +
+    '. Forecast: ' + pct(p) + ' chance of a higher close (prediction: ' + prediction + ').';
+  const button = el('demoOutcomeButton');
+  const outcome = el('demoOutcome');
+  button.onclick = () => {
+    const show = button.getAttribute('aria-expanded') === 'false';
+    button.setAttribute('aria-expanded',String(show));
+    button.textContent = show ? 'Hide next session' : 'Reveal next session';
+    outcome.textContent = show ? 'Next sample session (' + next.date + '): ' + money(next.close) +
+      ' (' + (higher ? 'higher' : 'flat or lower') + '). The prediction ' + (match ? 'matched' : 'did not match') + ' this outcome.' : '';
+  };
+}
+function selectTicker(){
+  el('ticker').replaceChildren(...[...datasets.keys()].sort().map(symbol => new Option(symbol,symbol)));
+  el('ticker').value = ticker;
+}
+function drawChart(){
+  if(!visible.length) return;
+  const canvas = el('chart'),ctx = canvas.getContext('2d');
+  const w = canvas.clientWidth,h = canvas.clientHeight,d = window.devicePixelRatio || 1;
+  if(!w || !h) return;
+  canvas.width = Math.round(w*d); canvas.height = Math.round(h*d); ctx.scale(d,d);
+  const values = visible.map(bar => bar.close);
+  const min = values.reduce((a,b) => Math.min(a,b)),max = values.reduce((a,b) => Math.max(a,b));
+  const low = min*.995,high = max*1.005,left = 5,end = w - 66,bottom = h - 12,top = 13;
+  const x = i => left + (end-left)*i/(values.length-1);
+  const y = value => bottom - (bottom-top)*(value-low)/(high-low);
+  ctx.font = '12px system-ui'; ctx.textBaseline = 'middle';
+  for(let i = 0;i < 5;i++){
+    const pos = top + (bottom-top)*i/4;
+    ctx.strokeStyle = '#29374f';ctx.beginPath();ctx.moveTo(left,pos);ctx.lineTo(end,pos);ctx.stroke();
+    ctx.fillStyle = '#a5b4cd';ctx.fillText('₱'+ (high-(high-low)*i/4).toLocaleString('en-PH',{maximumFractionDigits:1}),end+7,pos,w-end-10);
+  }
+  const trace = () => values.forEach((value,i) => i ? ctx.lineTo(x(i),y(value)) : ctx.moveTo(x(i),y(value)));
+  const gradient = ctx.createLinearGradient(0,top,0,bottom);
+  gradient.addColorStop(0,'#54e2c44d');gradient.addColorStop(1,'#54e2c400');
+  ctx.beginPath();trace();ctx.lineTo(end,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fillStyle = gradient;ctx.fill();
+  ctx.beginPath();trace();ctx.lineWidth = 2;ctx.strokeStyle = '#54e2c4';ctx.stroke();
+}
+function stat(label,value){
+  return '<div class="stat"><small>'+label+'</small><strong>'+value+'</strong></div>';
+}
+function readScores(){
+  try {
+    const records = JSON.parse(localStorage.getItem(scoreKey) || '[]');
+    return Array.isArray(records) ? records.filter(record =>
+      record && ['JFC','BDO','SM'].includes(record.ticker) &&
+      typeof record.date === 'string' && Number.isFinite(record.close) &&
+      Number.isFinite(record.p) && (record.actual === null || typeof record.actual === 'boolean')
+    ) : [];
+  } catch { return []; }
+}
+let scores = readScores();
+
+function updateScores(records,symbol,bars,today,hour){
+  const byDate = new Map(bars.map((bar,index) => [bar.date,index]));
+  for(const item of records){
+    if(item.ticker !== symbol || item.actual !== null || !byDate.has(item.date)) continue;
+    const next = bars[byDate.get(item.date) + 1];
+    if(next) item.actual = next.close > item.close;
+  }
+  const last = bars.at(-1);
+  if(last.date === today && hour >= 16 && !records.some(item => item.ticker === symbol && item.date === today)){
+    records.push({ticker:symbol,date:today,p:analyze(bars,0).p,close:last.close,actual:null});
+  }
+  return records;
+}
+
+function setTicker(symbol){
+  ticker = symbol;
+  el('ticker').value = symbol;
+  replay = null;
+  importError = '';
+  render();
+}
+
+function tableRow(values){
+  const row = document.createElement('tr');
+  for(const value of values){
+    const cell = row.insertCell();
+    value instanceof Node ? cell.append(value) : cell.textContent = value;
+  }
+  return row;
+}
+
+function renderOverview(){
+  const watchlist = el('watchlist');
+  watchlist.replaceChildren();
+  for(const [symbol,data] of datasets){
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.textContent = symbol;
+    select.onclick = () => setTicker(symbol);
+    const bars = replay && symbol === ticker ? data.bars.slice(0,replay.cursor+1) : data.bars;
+    const last = bars.at(-1);
+    const change = last.close / bars.at(-2).close - 1;
+    watchlist.append(tableRow([select,money(last.close),(change>=0?'+':'')+pct(change),
+      pct(analyze(bars,0).p),last.date,data.source || (data.sample?'Demo':'CSV')]));
+  }
+  const resolved = scores.filter(item => item.actual !== null);
+  const hits = resolved.filter(item => (item.p >= .5) === item.actual).length;
+  el('scoreSummary').textContent = resolved.length
+    ? hits+' of '+resolved.length+' correct · '+pct(hits/resolved.length)+' · '+(scores.length-resolved.length)+' pending'
+    : scores.length ? scores.length+' forecast(s) awaiting a later session.' : 'No recorded PSE forecasts yet.';
+  el('scorecard').replaceChildren(...[...scores].reverse().slice(0,10).map(item =>
+    tableRow([item.ticker,item.date,pct(item.p),item.actual===null?'Pending':(item.actual?'Higher close':'Flat or lower')])
+  ));
+}
+
+el('syncForm').onsubmit = async event => {
+  event.preventDefault();
+  const input = el('apiKey');
+  const status = el('syncStatus');
+  const button = el('syncButton');
+  const apiKey = input.value.trim();
+  button.disabled = true;
+  input.disabled = true;
+  input.value = '';
+  status.textContent = 'Fetching completed daily sessions…';
+  try {
+    const response = await fetch('/.netlify/functions/pse-history',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apiKey})
+    });
+    if(response.status === 404) throw Error('Price sync is unavailable on this host. You can still import CSV.');
+    const payload = await response.json();
+    if(!response.ok) throw Error(payload.error || 'Price sync failed.');
+    const messages = [];
+    let changed = false;
+    for(const result of payload.results){
+      try {
+        if(result.error) throw Error(result.error);
+        const symbol = result.ticker;
+        const csv = 'date,open,high,low,close,volume\n' + result.bars.map(bar =>
+          [bar.date,bar.open,bar.high,bar.low,bar.close,bar.volume].join(',')
+        ).join('\n');
+        const bars = parseCsv(csv,symbol).get(symbol);
+        updateScores(scores,symbol,bars,marketDay(),marketHour());
+        datasets.set(symbol,{bars,sample:false,source:'EODHD'});
+        changed = true;
+        messages.push(symbol+' synced through '+bars.at(-1).date+'.');
+      } catch(error){messages.push(result.ticker+' · '+error.message);}
+    }
+    if(changed){
+      replay = null;
+      importError = '';
+      scores = scores.slice(-600);
+      try { localStorage.setItem(scoreKey,JSON.stringify(scores)); }
+      catch { messages.push('Browser storage is unavailable. Forecast records will reset when you leave.'); }
+      render();
+    }
+    status.textContent = messages.join(' ');
+  } catch(error) { status.textContent = error.message; }
+  finally { button.disabled = false; input.disabled = false; }
+};
+
+function render(message = ''){
+  const data = datasets.get(ticker);
+  const bars = replay ? data.bars.slice(0,replay.cursor + 1) : data.bars;
+  const last = bars.at(-1);
+  const change = last.close / bars.at(-2).close - 1;
+  const model = analyze(bars,fee);
+  visible = range ? bars.slice(-range) : bars;
+  el('dataNote').textContent = data.sample ? 'Demo data · Synthetic prices for ' + ticker + '. Import a PSE historical CSV to analyze market data, or sync with your EODHD key.' : (data.source || 'Imported CSV')+' · '+ticker+' · '+data.bars.length+' rows · latest visible session '+last.date;
+  el('importError').textContent = importError;
+  el('importError').hidden = !importError;
+  el('priceTitle').textContent = ticker + ' · Daily close';
+  el('close').textContent = money(last.close);
+  el('change').textContent = (change >= 0 ? '+' : '') + pct(change);
+  el('change').className = 'change ' + (change >= 0 ? 'green' : 'red');
+  el('chartDates').textContent = visible[0].date + ' – ' + last.date;
+  el('chart').setAttribute('aria-label',ticker + ' daily closing prices from ' + visible[0].date + ' to ' + last.date);
+  el('prob').textContent = pct(model.p);
+  el('meter').style.width = pct(model.p);
+  el('forecastDate').textContent = 'Based on data through ' + last.date + '.';
+  el('backtestStats').innerHTML = stat('Accuracy',pct(model.accuracy))+stat('Majority baseline',pct(model.baseline))+stat('Strategy',pct(model.net))+stat('Buy & hold',pct(model.hold))+stat('Max drawdown',pct(model.drawdown));
+  el('backtestInfo').textContent = model.start+' to '+model.end+' · '+ model.count+' tested sessions · '+ model.trades+' simulated trades. The baseline predicts the most common outcome seen before each test session.';
+  renderOverview();
+  renderPaper(last,data.bars.length,message);
+  drawChart();
+}
+function renderPaper(last,length,message){
+  el('startReplay').textContent = replay ? 'Exit replay' : 'Start replay';
+  const paper = el('paper');
+  if(!replay){
+    paper.innerHTML = '<p class="muted datebar">Start with ₱100,000 and advance through historical sessions one day at a time.</p>';
+    el('paperMessage').textContent = '';
+    return;
+  }
+  const atEnd = replay.cursor === length - 1;
+  const value = replay.cash + replay.shares * last.close;
+  const actions = replay.order ? '<button id="cancel">Cancel order</button>' : '<button id="buy" '+(atEnd?'disabled':'')+'>Buy</button><button id="sell" '+(atEnd || !replay.shares?'disabled':'')+'>Sell</button>';
+  paper.innerHTML = '<div class="stats">'+stat('Equity',money(value))+stat('Cash',money(replay.cash))+stat('Shares',replay.shares)+stat('P/L',money(value-100000))+stat('Max drawdown',pct(replay.drawdown))+'</div>'+
+    '<div class="form-row"><label class="field">Shares<input id="quantity" type="number" min="1" step="1" value="'+replay.quantity+'" '+(replay.order || atEnd?'disabled':'')+'></label>'+actions+'<button id="advance" class="primary" '+(atEnd?'disabled':'')+'>Next session</button></div>';
+  const list = document.createElement('ul');
+  list.className = 'log';
+  for(const fill of replay.log){
+    const row = document.createElement('li');row.textContent = fill;list.append(row);
+  }
+  if(list.children.length) paper.append(list);
+  el('paperMessage').textContent = message || (replay.order ? 'Queued '+replay.order.side+' for '+replay.order.quantity+' shares.' : atEnd ? 'End of imported or demo history.' : 'Orders fill at the next session’s open.');
+  el('quantity').addEventListener('input',event => {replay.quantity = Number(event.target.value) || 1;});
+  if(replay.order) el('cancel').onclick = () => {replay.order = null;render('Order canceled.');};
+  else{
+    el('buy').onclick = () => queue('buy');
+    el('sell').onclick = () => queue('sell');
+  }
+  el('advance').onclick = advance;
+}
+function queue(side){
+  const quantity = Number(el('quantity').value);
+  if(!Number.isSafeInteger(quantity) || quantity < 1 || (side === 'sell' && quantity > replay.shares)){
+    el('paperMessage').textContent = 'Enter a whole number of shares you can trade.';return;
+  }
+  replay.order = {side,quantity,fee};render();
+}
+function advance(){
+  const bars = datasets.get(ticker).bars;
+  if(replay.cursor >= bars.length-1) return;
+  const bar = bars[++replay.cursor];
+  let message = '';
+  if(replay.order){
+    const {side,quantity,fee:orderFee} = replay.order;
+    const purchase = side === 'buy';
+    const total = quantity * bar.open * (1 + (purchase ? orderFee : -orderFee));
+    if(purchase && total > replay.cash){
+      message = bar.date + ' · Order expired. Available cash did not cover the opening fill and fee.';
+    }else{
+      replay.cash += purchase ? -total : total;
+      replay.shares += purchase ? quantity : -quantity;
+      message = bar.date+' · '+side.toUpperCase()+' '+quantity+' at '+money(bar.open);
+    }
+    replay.log.unshift(message);
+    replay.order = null;
+  }
+  const value = replay.cash + replay.shares * bar.close;
+  replay.peak = Math.max(replay.peak,value);
+  replay.drawdown = Math.max(replay.drawdown,1 - value / replay.peak);
+  render(message);
+}
+el('startReplay').onclick = () => {
+  replay = replay ? null : {cursor:Math.max(89,datasets.get(ticker).bars.length-41),cash:100000,shares:0,peak:100000,drawdown:0,quantity:1,order:null,log:[]};
+  render();
+};
+el('ticker').onchange = event => setTicker(event.target.value);
+el('fee').onchange = event => {
+  const input = event.target;
+  if(input.value === '' || !input.checkValidity()) input.value = (100*fee).toFixed(2);
+  fee = Number(input.value)/100;render();
+};
+for(const button of document.querySelectorAll('[data-range]')) button.onclick = () => {
+  range = Number(button.dataset.range);
+  for(const item of document.querySelectorAll('[data-range]')) item.setAttribute('aria-pressed',String(item === button));
+  render();
+};
+el('import').onclick = () => el('file').click();
+el('file').onchange = async event => {
+  const input = event.target,file = input.files[0],symbol = ticker;
+  if(!file) return;
+  try{
+    if(file.size > 5_000_000) throw Error('Choose a CSV file up to 5 MB.');
+    const groups = parseCsv(await file.text(),symbol);
+    for(const [name,bars] of groups) datasets.set(name,{bars,sample:false});
+    ticker = groups.has(symbol) ? symbol : groups.keys().next().value;
+    replay = null;importError = '';selectTicker();
+  } catch(error){importError = error.message;}
+  input.value = '';render();
+};
+el('template').onclick = () => {
+  const csv = 'ticker,date,open,high,low,close,volume\n'+ datasets.get(ticker).bars.slice(0,1).map(bar => [ticker,bar.date,bar.open.toFixed(4),bar.high.toFixed(4),bar.low.toFixed(4),bar.close.toFixed(4),bar.volume].join(',')).join('\n') + '\n';
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const link = document.createElement('a');link.href = url;link.download = 'pse-price-template.csv';link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+window.addEventListener('resize',drawChart);
+initScoreExample();
+selectTicker();
+render();
+</script>
+</body></html>

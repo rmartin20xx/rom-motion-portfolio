@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.1 — Independent Edition
+- Removed Classic portfolio links and migrated seven project screenshots and résumé portrait into local files.
+- Bundled seven formerly shared app/game demos and their identified dependencies. Updated return navigation to Motion Portfolio.
+- Added existing PSE price-sync Netlify function; external provider remains optional.
+- Updated documentation and smoke test base URL. Live regression testing pending.
+
 ## V5.0 — Final local candidate
 - Separated CSS/JS by function, added code comments, developer guide, deployment guide, QA report and smoke test.
 - Created a local résumé with print styling and existing professional information.

@@ -12,7 +12,8 @@ def inline(path):
     return re.sub(r'<script defer src="([^"]+)">\s*</script>', lambda m: '<script type="text/plain" data-inline>'+(page.parent / m[1]).read_text()+'</script>', html)
 
 def load(page, path):
-    page.set_content(inline(path), wait_until='domcontentloaded')
+    html = inline(path).replace('<head>', '<head><base href="https://motion.test/">', 1)
+    page.set_content(html, wait_until='domcontentloaded')
     # Evaluate as classic script tags after parsing, preserving shared global lexical bindings.
     for code in page.locator('script[data-inline]').all_text_contents():
         page.add_script_tag(content=code)
@@ -24,7 +25,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={'width':width,'height':height}, device_scale_factor=1)
         errors=[]
         page.on('pageerror', lambda error: errors.append(str(error)))
-        # Deliberate offline test: external project screenshots must fail gracefully.
+        # Deliberate offline test: unavailable images must fail gracefully.
         page.route('**/*', lambda route: route.abort())
         load(page, 'index.html')
         page.wait_for_timeout(1800)

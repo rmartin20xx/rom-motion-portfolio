@@ -1,6 +1,7 @@
 'use strict';
-// Project catalogue and original demo host. Each row: title, category, art label, description, demo URL, image file, accent.
-const base = 'https://rovm.netlify.app/';
+// Project catalogue and local demo host. Each row: title, category, art label, description, demo URL, image file, accent.
+// Resolve bundled demos and image assets against this portfolio, not another website.
+const base = new URL('./', document.baseURI).href;
 const projects = [
     ['Clinic Care System', 'Systems', 'CLINIC / CARE', 'Clinic workflow demo with staff sign-in and fictional records.', 'https://rmartin20xx.github.io/clinic_care_system/', 'cliniccare.webp', '#196b7b'],
     ['Universal Corporate ERP — Project Akuma', 'Systems', 'AKUMA', 'V3.2 multi-company ERP prototype for HR, attendance, payroll, accounting and operations.', null, null, '#383ac0'],

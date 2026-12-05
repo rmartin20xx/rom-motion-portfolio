@@ -17,3 +17,6 @@ Alternative: https://app.netlify.com/drop can create a NEW manual deployment fro
 
 ## Release and rollback
 Tag v5.0.0 only after live validation. Restore a known good deployment or revert a commit in the NEW project only. Preserve historical packages. Source and documentation are published; independent Netlify deployment and live validation remain pending.
+
+## V5.1 deployment
+Use only the existing independent `rovm-motion` project connected to this repository. A new commit to main should trigger deployment if continuous deployment is enabled. Verify the deployed commit, local asset URLs, all copied demo routes, and the optional `/.netlify/functions/pse-history` endpoint. Never deploy this build to the Classic project.

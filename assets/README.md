@@ -1,2 +1,2 @@
 # Asset notes
-The current build references the existing public portfolio's screenshots and portrait. The site shows CSS artwork/monogram if a remote image cannot load. Add approved local image copies here in a later asset migration and adjust their URL resolution accordingly. Never edit or delete the source assets in the original repository.
+Seven project screenshots are bundled in this directory. The approved existing portrait is bundled at resume/img/warm-gray-headshot.webp. The copied files retain their original Git blob hashes. No images are loaded from the Classic portfolio; fallback art remains available on errors. Never edit or delete the source assets in the original repository.

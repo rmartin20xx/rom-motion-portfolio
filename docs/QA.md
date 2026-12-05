@@ -27,3 +27,9 @@ Prior local tests used Chromium headless with offline external requests and embe
 - Smoke tests do not constitute full accessibility certification, penetration testing or Lighthouse audit.
 
 These results describe the local V5 package, not a published website.
+
+## V5.1 migration verification
+- Seven screenshot blobs, the résumé portrait and hotel favicon copied with matching original blob SHA values.
+- Seven demo entry points and their identified CSS/JS dependencies migrated, including the hotel bundle and PSE Netlify function.
+- Main page and résumé use local portrait paths. Project catalogue resolves local assets and relative demos against the current site. Classic portfolio links removed.
+- V5.0 local test results above do not constitute a fresh V5.1 browser test. Run the smoke tests and check all seven demos, especially the hotel bundle and PSE sync, on the new deployment. External project demos remain external. No live test or Netlify deployment is claimed for this migration.

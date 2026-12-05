@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakenpoi · Devengers Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+<header><span>DEVENGERS ARCADE</span><a href="../../">Portfolio ↗</a></header>
+<h1>Jakenpoi<span>!</span></h1>
+<p>Unang maka-3 puntos ang panalo. Walang puntos kapag tabla.</p>
+<section aria-label="Laban">
+<div class="arena">
+<div><h2>Ikaw</h2><strong id="you">0</strong><div id="left">—</div></div>
+<b>VS</b>
+<div><h2>Computer</h2><strong id="cpu">0</strong><div id="right">—</div></div>
+</div>
+<p id="status" role="status">Pumili ng tira para magsimula.</p>
+<div class="moves">
+<button data-move="0"><i aria-hidden="true">✊</i>Bato</button>
+<button data-move="1"><i aria-hidden="true">✋</i>Papel</button>
+<button data-move="2"><i aria-hidden="true">✌️</i>Gunting</button>
+</div>
+</section>
+<footer><span id="round">Round 1</span><button id="reset">Bagong laban ↻</button></footer>
+<details><summary>Paano maglaro</summary><p>Talo ng bato ang gunting, ng gunting ang papel, at ng papel ang bato. Gamitin ang mga button o ang keys na 1, 2, at 3.</p></details>
+</main>
+</body></html>
