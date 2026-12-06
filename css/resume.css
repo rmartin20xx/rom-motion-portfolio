@@ -6,9 +6,8 @@
 .cv-hero h1 { font-size: clamp(38px,6.5vw,78px); line-height: .98; letter-spacing: -.065em; margin: 10px 0 15px; }
 .cv-hero h1 span, .cv-role, .cv-date { color: var(--gold); }
 .cv-role { font-size: 20px; font-weight: 700; }
-.cv-portrait { position: relative; height: 240px; display: grid; place-items: center; background: #1b273a; overflow: hidden; font-size: 50px; font-weight: bold; color: var(--gold); }
-.cv-portrait .portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.cv-portrait .portrait-image.loaded { opacity: 1; }
+.cv-portrait { position: relative; width: 100%; aspect-ratio: 1 / 1; display: grid; place-items: center; background: #1b273a; overflow: hidden; font-size: 50px; font-weight: bold; color: var(--gold); }
+.cv-portrait .portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
 .cv-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(20px,5vw,65px); }
 .cv-layout section { padding-block: 22px; border-bottom: 1px solid var(--line); }
 .cv-layout h2 { font-size: 23px; letter-spacing: -.035em; margin: 0 0 18px; }
@@ -19,5 +18,5 @@
 .cv-layout dd { margin-left: 0; margin-bottom: 14px; }
 .cv-layout dt { font-weight: 700; }
 .cv-layout a { text-decoration: underline; overflow-wrap: anywhere; }
-@media(max-width:680px) { .cv-layout, .cv-hero { grid-template-columns: 1fr; } .cv-portrait { max-width: 240px; } }
-@media print { :root { color-scheme:light; --bg:#fff; --paper:#111; --muted:#333; --gold:#222; --line:#ccc; } body { background:#fff; color:#111; font-size:11pt; } .resume-header, footer { display:none; } .cv-wrap { padding:0; max-width:none; } .cv-layout { grid-template-columns:1.5fr 1fr; gap:18pt; } .cv-hero { grid-template-columns:1fr 110pt; padding:0 0 12pt; } .cv-hero h1 { font-size:32pt; } .cv-portrait { height:110pt; } .cv-layout section { padding:12pt 0; } article, .cv-layout aside section { break-inside:avoid; } }
+@media(max-width:680px) { .cv-layout, .cv-hero { grid-template-columns: 1fr; } .cv-portrait { width: min(100%, clamp(168px, 56vw, 240px)); justify-self: center; } }
+@media print { :root { color-scheme:light; --bg:#fff; --paper:#111; --muted:#333; --gold:#222; --line:#ccc; } body { background:#fff; color:#111; font-size:11pt; } .resume-header, footer { display:none; } .cv-wrap { padding:0; max-width:none; } .cv-layout { grid-template-columns:1.5fr 1fr; gap:18pt; } .cv-hero { grid-template-columns:1fr 110pt; padding:0 0 12pt; } .cv-hero h1 { font-size:32pt; } .cv-portrait { width:100%; } .cv-layout section { padding:12pt 0; } article, .cv-layout aside section { break-inside:avoid; } }

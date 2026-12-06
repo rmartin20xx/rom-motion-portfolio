@@ -3,18 +3,15 @@
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
 .text-link { font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-block: 8px; }
 .text-link:hover { color: var(--gold); }
-.portrait-frame { position: relative; min-height: 200px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #303d58, #111927 72%); }
-.portrait-frame .id-mark { min-height: 200px; }
-.portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; opacity: 0; transition: opacity .35s ease; }
-.portrait-image.loaded { opacity: 1; }
+.id-card { aspect-ratio: auto; gap: 12px; }
+.portrait-frame { position: relative; width: 100%; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #303d58, #111927 72%); }
+.portrait-frame .portrait-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .capability-line { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px; }
 .capability-line span { color: var(--gold); font: 10px/1.5 monospace; letter-spacing: .08em; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; }
 .motion-dock { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); right: 14px; z-index: 25; padding: 11px 15px; background: #141e30; color: var(--paper); border: 1px solid #53617b; border-radius: 30px; box-shadow: 0 4px 20px #0008; min-height: 44px; }
 .motion-dock:hover { border-color: var(--gold); }
-.motion-paused .portrait-image { transition: none; }
 .motion-paused .core { --mx: 0px !important; --my: 0px !important; }
 .motion-paused .scene { --rx: 0deg !important; --ry: 0deg !important; }
 .motion-paused .magnetic { --magx: 0px !important; --magy: 0px !important; }
 footer { padding-bottom: 76px !important; }
 @media (max-width: 680px) { .hero-actions { gap: 10px; } .motion-dock { font-size: 12px; } }
-@media (prefers-reduced-motion: reduce) { .portrait-image { transition: none; } }
