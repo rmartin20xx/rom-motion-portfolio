@@ -39,7 +39,7 @@ function render() {
         const card = el('article', 'project reveal');
         const visual = el('div', 'visual');
         visual.style.setProperty('--tone', tone);
-        visual.append(el('div', 'arttext', art), el('span', 'index', String(i + 1).padStart(2, '0') + ' / 12'), el('span', 'corner', cat.toUpperCase()));
+        visual.append(el('div', 'arttext', art), el('span', 'index', String(i + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0')), el('span', 'corner', cat.toUpperCase()));
         if (img) {
             const image = el('img');
             image.alt = name + ' screenshot';
