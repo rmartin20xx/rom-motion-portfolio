@@ -3,7 +3,6 @@
 // Resolve bundled demos and image assets against this portfolio, not another website.
 const base = new URL('./', document.baseURI).href;
 const projects = [
-    ["ChronoGuard","Systems","CHRONOGUARD","React/Vite workforce management prototype with attendance, employee records, shifts, approvals and audit workflows. Fictional demo data; optional AI premium planned.","https://rovm-chronoguard.netlify.app/","chronoguard.svg","#196b7b"],
     ['Clinic Care System', 'Systems', 'CLINIC / CARE', 'Clinic workflow demo with staff sign-in and fictional records.', 'https://rmartin20xx.github.io/clinic_care_system/', 'cliniccare.webp', '#196b7b'],
     ['Universal Corporate ERP — Project Akuma', 'Systems', 'AKUMA', 'V3.2 multi-company ERP prototype for HR, attendance, payroll, accounting and operations.', null, null, '#383ac0'],
     ['Farm2Home', 'Web', 'FARM TO HOME', 'Responsive farm-to-home storefront with a shared cart, demo checkout and customer feedback.', 'https://farm2homemp2.netlify.app/', 'farm2home.png', '#3d6838'],
@@ -15,5 +14,6 @@ const projects = [
     ['Cherry Club', 'Games', '7 • 7 • 7', 'Three-reel arcade-style machine with virtual credits, adjustable bets and sounds.', 'games/cherry-club/', null, '#8a3c36'],
     ['Tic Tac Toe', 'Games', 'X O X', 'Play against the computer or a friend and track wins and draws.', 'games/tic-tac-toe/', 'tictactoe.webp', '#384eaa'],
     ['Devengers Jakenpoi', 'Games', 'ROCK / PAPER', 'Filipino rock-paper-scissors game in a first-to-three match.', 'games/jakenpoi/', null, '#815828'],
-    ['Snake Arcade', 'Games', 'SNAKE', 'Classic arcade game with swipes, arrows, touch controls and personal bests.', 'games/snake/', 'snake.webp', '#26634c']
+    ['Snake Arcade', 'Games', 'SNAKE', 'Classic arcade game with swipes, arrows, touch controls and personal bests.', 'games/snake/', 'snake.webp', '#26634c'],
+    ["ChronoGuard","Systems","CHRONOGUARD","React/Vite workforce management prototype with attendance, employee records, shifts, approvals and audit workflows. Fictional demo data; optional AI premium planned.","https://rovm-chronoguard.netlify.app/","chronoguard.svg","#196b7b"]
 ];
