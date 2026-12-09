@@ -203,7 +203,11 @@
   overscroll-behavior-inline: contain;
 }
 .show-slide {
-  flex: 0 0 78%;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #0003;
   min-width: 0;
   scroll-snap-align: start;
   background: #111928;
@@ -211,12 +215,13 @@
   overflow: hidden;
 }
 .show-slide .visual {
-  aspect-ratio: 16/8;
+  aspect-ratio: 16/10;
   border: 0;
+  flex-shrink: 0;
 }
 .show-slide .visual img {
-  width: 85%;
-  height: 85%;
+  width: 92%;
+  height: 78%;
   transform: none;
 }
 .show-slide .visual img.loaded {
@@ -227,11 +232,13 @@
   justify-content: space-between;
   gap: 18px;
   align-items: center;
-  padding: 22px;
+  padding: clamp(14px, 2vw, 24px);
+  flex: 1;
 }
+.show-meta > div { min-width: 0; }
 .show-meta h3 {
   margin: 4px 0 0;
-  font-size: clamp(25px,4vw,55px);
+  font-size: clamp(23px,3.5vw,38px);
   line-height: 1.04;
   letter-spacing: -.07em;
 }
@@ -245,7 +252,8 @@
   height: 100%;
   width: 25%;
   background: var(--gold);
-  transition: transform .25s;
+  border-radius: 8px;
+  transition: width .25s;
 }
 .work {
   padding-top: 25px;
@@ -321,9 +329,6 @@
   .showcase,.journey {
     padding-block: 55px;
   }
-  .show-slide {
-    flex-basis: 85%;
-  }
 }
 @media (max-width:600px) {
   .showcase,.journey {
@@ -334,9 +339,6 @@
   }
   .cube {
     --edge: 35vw;
-  }
-  .show-slide {
-    flex-basis: 94%;
   }
   .show-slide .visual {
     aspect-ratio: 16/10;
@@ -382,4 +384,17 @@
   .magnetic {
     translate: none !important;
   }
+}
+
+/* Featured gallery: exactly one full card on touch tablets and phones;
+   three equal cards on laptop/desktop widths. */
+.show-track { --gallery-gap: 20px; gap: var(--gallery-gap); align-items: stretch; }
+.show-slide { box-sizing: border-box; }
+.show-meta h3 { overflow-wrap: anywhere; }
+.show-progress { overflow: hidden; border-radius: 8px; height: 3px; }
+.show-controls button:focus-visible, .show-track:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .show-slide { flex-basis: calc((100% - 2 * var(--gallery-gap)) / 3); }
+  .show-meta { gap: 12px; padding: 18px; }
+  .show-meta h3 { font-size: clamp(20px, 2vw, 32px); letter-spacing: -.045em; }
 }

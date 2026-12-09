@@ -7,7 +7,7 @@ featured.forEach((p, i) => {
     const [name, cat, art, desc, url, img, tone] = p;
     const slide = el('article', 'show-slide'), visual = el('div', 'visual');
     visual.style.setProperty('--tone', tone);
-    visual.append(el('div', 'arttext', art), el('span', 'index', String(i + 1).padStart(2, '0') + ' / 04'), el('span', 'corner', cat.toUpperCase()));
+    visual.append(el('div', 'arttext', art), el('span', 'index', String(i + 1).padStart(2, '0') + ' / ' + String(featured.length).padStart(2, '0')), el('span', 'corner', cat.toUpperCase()));
     if (img) {
         const image = el('img');
         image.alt = name + ' screenshot';
@@ -33,29 +33,40 @@ featured.forEach((p, i) => {
     track.append(slide);
 });
 let activeSlide = 0;
+const slides = [...track.children];
+const formatIndex = value => String(value).padStart(2, '0');
+function galleryStops() {
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const origin = slides[0].getBoundingClientRect().left;
+    const stops = slides.map(slide => Math.min(max, slide.getBoundingClientRect().left - origin));
+    return stops.filter((stop, i) => i === 0 || stop - stops[i - 1] > 1);
+}
 function syncShow() {
-    const max = track.scrollWidth - track.clientWidth;
-    const steps = [...track.children].map(x => Math.min(max, x.offsetLeft - track.firstElementChild.offsetLeft));
-    activeSlide = steps.reduce((best, x, i) => Math.abs(x - track.scrollLeft) < Math.abs(steps[best] - track.scrollLeft) ? i : best, 0);
-    showIndex.textContent = String(activeSlide + 1).padStart(2, '0') + ' / 04';
-    showProgress.style.transform = 'translateX(' + activeSlide * 100 + '%)';
+    const stops = galleryStops();
+    activeSlide = stops.reduce((best, stop, i) => Math.abs(stop - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? i : best, 0);
+    const viewport = track.getBoundingClientRect();
+    const visible = slides.map((slide, i) => ({ i, rect: slide.getBoundingClientRect() }))
+        .filter(({rect}) => Math.min(rect.right, viewport.right) - Math.max(rect.left, viewport.left) >= rect.width / 2);
+    const first = visible[0]?.i ?? activeSlide;
+    const last = visible[visible.length - 1]?.i ?? first;
+    showIndex.textContent = formatIndex(first + 1) + (last > first ? '–' + formatIndex(last + 1) : '') + ' / ' + formatIndex(slides.length);
+    showProgress.style.width = ((last + 1) / slides.length * 100) + '%';
     prev.disabled = activeSlide === 0;
-    next.disabled = activeSlide === featured.length - 1;
+    next.disabled = activeSlide === stops.length - 1;
 }
 function goSlide(i) {
-    const t = track.children[Math.max(0, Math.min(i, featured.length - 1))];
-    track.scrollTo({ left: t.offsetLeft - track.firstElementChild.offsetLeft, behavior: reduce.matches || document.documentElement.classList.contains('motion-paused') ? 'auto' : 'smooth' });
+    const stops = galleryStops();
+    track.scrollTo({ left: stops[Math.max(0, Math.min(i, stops.length - 1))], behavior: reduce.matches || document.documentElement.classList.contains('motion-paused') ? 'auto' : 'smooth' });
 }
 prev.addEventListener('click', () => goSlide(activeSlide - 1));
 next.addEventListener('click', () => goSlide(activeSlide + 1));
 track.addEventListener('scroll', syncShow, { passive: true });
 addEventListener('resize', syncShow);
+if ('ResizeObserver' in window) new ResizeObserver(syncShow).observe(track);
 syncShow();
-// Left/right and Home/End navigate when the gallery itself has focus.
 track.addEventListener('keydown', event => {
-    if (event.target !== track)
-        return;
-    const targets = { ArrowLeft: activeSlide - 1, ArrowRight: activeSlide + 1, Home: 0, End: featured.length - 1 };
+    if (event.target !== track) return;
+    const targets = { ArrowLeft: activeSlide - 1, ArrowRight: activeSlide + 1, Home: 0, End: galleryStops().length - 1 };
     if (Object.hasOwn(targets, event.key)) {
         event.preventDefault();
         goSlide(targets[event.key]);
