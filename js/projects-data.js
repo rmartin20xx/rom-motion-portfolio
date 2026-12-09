@@ -15,5 +15,6 @@ const projects = [
     ['Tic Tac Toe', 'Games', 'X O X', 'Play against the computer or a friend and track wins and draws.', 'games/tic-tac-toe/', 'tictactoe.webp', '#384eaa'],
     ['Devengers Jakenpoi', 'Games', 'ROCK / PAPER', 'Filipino rock-paper-scissors game in a first-to-three match.', 'games/jakenpoi/', null, '#815828'],
     ['Snake Arcade', 'Games', 'SNAKE', 'Classic arcade game with swipes, arrows, touch controls and personal bests.', 'games/snake/', 'snake.webp', '#26634c'],
-    ["ChronoGuard","Systems","CHRONOGUARD","React/Vite workforce management prototype with attendance, employee records, shifts, approvals and audit workflows. Fictional demo data; optional AI premium planned.","https://rovm-chronoguard.netlify.app/","chronoguard.svg","#196b7b"]
+    ["ChronoGuard","Systems","CHRONOGUARD","React/Vite V0.8 workforce management demo covering attendance, employee records, shifts, approvals and audit workflows. Fictional data only; production authentication, database and optional AI integration are not connected.","https://rovm-chronoguard.netlify.app/","chronoguard.svg","#196b7b"],
+    ["Biometric LAN Connector","Systems","BIOMETRIC / LAN","Independent Python attendance-only integration prototype with TCP/IP diagnostics, local ADMS receiver, simulator, duplicate detection and pilot preflight. Hardware compatibility is not yet verified.",null,null,"#315872"]
 ];
