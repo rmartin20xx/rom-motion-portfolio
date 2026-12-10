@@ -398,3 +398,49 @@
   .show-meta { gap: 12px; padding: 18px; }
   .show-meta h3 { font-size: clamp(20px, 2vw, 32px); letter-spacing: -.045em; }
 }
+
+/* Stable carousel geometry: no slide can resize its siblings or the page. */
+.showcase { width: 100%; min-width: 0; }
+.show-track {
+  width: 100%; max-width: 100%; min-width: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+  grid-template-rows: 1fr; align-items: stretch;
+  contain: inline-size;
+  overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.show-slide {
+  width: 100%; min-width: 0; max-width: 100%;
+  display: grid; grid-template-rows: auto 178px;
+  align-self: stretch; flex: none; scroll-snap-stop: always;
+}
+.show-slide .visual {
+  width: 100%; min-width: 0; aspect-ratio: 16 / 10;
+  position: relative; overflow: hidden;
+}
+.show-slide .visual img {
+  position: absolute; inset: 10% 4%; display: block;
+  width: 92%; height: 80%; max-width: none; max-height: none;
+  object-fit: contain; object-position: center; transform: none;
+  filter: none; transition: opacity .2s ease;
+}
+.show-meta {
+  min-width: 0; min-height: 0; height: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: center; gap: 12px;
+  padding: 14px 16px;
+}
+.show-meta > div { display: grid; grid-template-rows: 18px 3.3em 44px; align-content: center; gap: 5px; font-size: clamp(20px, 2.5vw, 26px); min-width: 0; }
+.show-meta h3 { font-size: inherit; line-height: 1.1; letter-spacing: -.045em; margin: 0; overflow-wrap: anywhere; }
+.show-meta .case-trigger { margin: 0; justify-self: start; align-self: center; min-height: 44px; max-width: 100%; white-space: nowrap; }
+.show-meta .category { line-height: 18px; }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .show-track { grid-auto-columns: calc((100% - 2 * var(--gallery-gap)) / 3); }
+  .show-meta > div { font-size: clamp(18px, 1.65vw, 26px); }
+}
+@media (max-width: 360px) {
+  .show-meta { padding-inline: 12px; gap: 8px; grid-template-columns: minmax(0, 1fr) 44px; }
+  .show-meta .project-action { width: 44px; height: 44px; }
+}
