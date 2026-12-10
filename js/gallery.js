@@ -58,8 +58,37 @@ function goSlide(i) {
     const stops = galleryStops();
     track.scrollTo({ left: stops[Math.max(0, Math.min(i, stops.length - 1))], behavior: reduce.matches || document.documentElement.classList.contains('motion-paused') ? 'auto' : 'smooth' });
 }
+// Pointer activation must not focus-scroll the outer document.
+for (const button of [prev, next]) {
+    button.addEventListener('pointerdown', event => {
+        if (event.isPrimary && event.button === 0) event.preventDefault();
+    });
+}
 prev.addEventListener('click', () => goSlide(activeSlide - 1));
 next.addEventListener('click', () => goSlide(activeSlide + 1));
+// Handle a deliberate single-finger swipe without native vertical scroll chaining.
+let gesture = null;
+track.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { gesture = null; return; }
+    const point = event.touches[0];
+    gesture = { x: point.clientX, y: point.clientY, moved: false };
+}, { passive: true });
+track.addEventListener('touchmove', event => {
+    if (!gesture || event.touches.length !== 1) { gesture = null; return; }
+    const point = event.touches[0];
+    if (Math.abs(point.clientX - gesture.x) > 8 || Math.abs(point.clientY - gesture.y) > 8) {
+        gesture.moved = true;
+        if (event.cancelable) event.preventDefault();
+    }
+}, { passive: false });
+track.addEventListener('touchend', event => {
+    if (!gesture || event.touches.length) { gesture = null; return; }
+    const point = event.changedTouches[0], dx = point.clientX - gesture.x, dy = point.clientY - gesture.y;
+    if (gesture.moved && event.cancelable) event.preventDefault();
+    if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)) goSlide(activeSlide + (dx < 0 ? 1 : -1));
+    gesture = null;
+}, { passive: false });
+track.addEventListener('touchcancel', () => { gesture = null; }, { passive: true });
 track.addEventListener('scroll', syncShow, { passive: true });
 addEventListener('resize', syncShow);
 if ('ResizeObserver' in window) new ResizeObserver(syncShow).observe(track);

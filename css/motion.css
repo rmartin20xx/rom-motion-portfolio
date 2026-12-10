@@ -408,7 +408,7 @@
   contain: inline-size;
   overflow-x: auto; overflow-y: hidden;
   overscroll-behavior-x: contain;
-  touch-action: pan-x pinch-zoom;
+  touch-action: pinch-zoom;
   overscroll-behavior-y: contain;
   overflow-anchor: none;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
@@ -446,3 +446,9 @@
   .show-meta { padding-inline: 12px; gap: 8px; grid-template-columns: minmax(0, 1fr) 44px; }
   .show-meta .project-action { width: 44px; height: 44px; }
 }
+
+/* Keep carousel controls from shifting page geometry when their state changes. */
+.show-controls { min-height: 46px; }
+.show-controls button { flex: 0 0 auto; touch-action: manipulation; }
+#show-index { display: block; min-width: 12ch; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.show-track { scroll-behavior: auto; }
