@@ -452,3 +452,6 @@
 .show-controls button { flex: 0 0 auto; touch-action: manipulation; }
 #show-index { display: block; min-width: 12ch; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .show-track { scroll-behavior: auto; }
+
+.show-controls button[aria-disabled="true"] { opacity: .3; cursor: default; }
+.show-controls button[aria-disabled="true"]:hover { background: none; color: var(--paper); }

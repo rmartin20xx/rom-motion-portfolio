@@ -49,5 +49,5 @@
         if (e.target === dialog)
             dialog.close();
     });
-    dialog.addEventListener('close', () => source?.focus());
+    dialog.addEventListener('close', () => source?.focus({ preventScroll: true }));
 })();

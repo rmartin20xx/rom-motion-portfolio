@@ -33,6 +33,8 @@ featured.forEach((p, i) => {
     track.append(slide);
 });
 let activeSlide = 0;
+let requestedStop = null;
+let settleTimer = 0;
 const slides = [...track.children];
 const formatIndex = value => String(value).padStart(2, '0');
 function galleryStops() {
@@ -51,12 +53,31 @@ function syncShow() {
     const last = visible[visible.length - 1]?.i ?? first;
     showIndex.textContent = formatIndex(first + 1) + (last > first ? '–' + formatIndex(last + 1) : '') + ' / ' + formatIndex(slides.length);
     showProgress.style.width = ((last + 1) / slides.length * 100) + '%';
-    prev.disabled = activeSlide === 0;
-    next.disabled = activeSlide === stops.length - 1;
+    if (requestedStop === null) updateControls(activeSlide, stops.length);
+}
+function updateControls(index, total) {
+    prev.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === total - 1));
+}
+function settleShow() {
+    clearTimeout(settleTimer);
+    requestedStop = null;
+    syncShow();
 }
 function goSlide(i) {
     const stops = galleryStops();
-    track.scrollTo({ left: stops[Math.max(0, Math.min(i, stops.length - 1))], behavior: reduce.matches || document.documentElement.classList.contains('motion-paused') ? 'auto' : 'smooth' });
+    const target = Math.max(0, Math.min(i, stops.length - 1));
+    requestedStop = target;
+    updateControls(target, stops.length);
+    track.scrollTo({ left: stops[target], top: 0, behavior: reduce.matches || document.documentElement.classList.contains('motion-paused') ? 'auto' : 'smooth' });
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleShow, 650);
+}
+function stepShow(direction) {
+    const stops = galleryStops();
+    const current = requestedStop ?? activeSlide;
+    const target = current + direction;
+    if (target >= 0 && target < stops.length) goSlide(target);
 }
 // Pointer activation must not focus-scroll the outer document.
 for (const button of [prev, next]) {
@@ -64,8 +85,8 @@ for (const button of [prev, next]) {
         if (event.isPrimary && event.button === 0) event.preventDefault();
     });
 }
-prev.addEventListener('click', () => goSlide(activeSlide - 1));
-next.addEventListener('click', () => goSlide(activeSlide + 1));
+prev.addEventListener('click', () => stepShow(-1));
+next.addEventListener('click', () => stepShow(1));
 // Handle a deliberate single-finger swipe without native vertical scroll chaining.
 let gesture = null;
 track.addEventListener('touchstart', event => {
@@ -85,17 +106,21 @@ track.addEventListener('touchend', event => {
     if (!gesture || event.touches.length) { gesture = null; return; }
     const point = event.changedTouches[0], dx = point.clientX - gesture.x, dy = point.clientY - gesture.y;
     if (gesture.moved && event.cancelable) event.preventDefault();
-    if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)) goSlide(activeSlide + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)) stepShow(dx < 0 ? 1 : -1);
     gesture = null;
 }, { passive: false });
 track.addEventListener('touchcancel', () => { gesture = null; }, { passive: true });
-track.addEventListener('scroll', syncShow, { passive: true });
+track.addEventListener('scroll', () => {
+    syncShow();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleShow, 150);
+}, { passive: true });
 addEventListener('resize', syncShow);
 if ('ResizeObserver' in window) new ResizeObserver(syncShow).observe(track);
 syncShow();
 track.addEventListener('keydown', event => {
     if (event.target !== track) return;
-    const targets = { ArrowLeft: activeSlide - 1, ArrowRight: activeSlide + 1, Home: 0, End: galleryStops().length - 1 };
+    const targets = { ArrowLeft: (requestedStop ?? activeSlide) - 1, ArrowRight: (requestedStop ?? activeSlide) + 1, Home: 0, End: galleryStops().length - 1 };
     if (Object.hasOwn(targets, event.key)) {
         event.preventDefault();
         goSlide(targets[event.key]);
