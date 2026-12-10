@@ -413,7 +413,7 @@
 }
 .show-slide {
   width: 100%; min-width: 0; max-width: 100%;
-  display: grid; grid-template-rows: auto 178px;
+  display: grid; grid-template-rows: auto 192px;
   align-self: stretch; flex: none; scroll-snap-stop: always;
 }
 .show-slide .visual {
