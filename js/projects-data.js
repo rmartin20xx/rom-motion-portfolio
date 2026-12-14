@@ -3,6 +3,7 @@
 // Resolve bundled demos and image assets against this portfolio, not another website.
 const base = new URL('./', document.baseURI).href;
 const projects = [
+    ["TNVS FareCheck","Systems","TNVS / FARECHECK","Independent Philippine TNVS fare estimator for multiple TNCs, with fare breakdown, surge scenarios, adjustable commission and driver earnings.","apps/tnvs-farecheck/",null,"#08786c"],
     ['Clinic Care System', 'Systems', 'CLINIC / CARE', 'Clinic workflow demo with staff sign-in and fictional records.', 'https://rmartin20xx.github.io/clinic_care_system/', 'cliniccare.webp', '#196b7b'],
     ['Universal Corporate ERP — Project Akuma', 'Systems', 'AKUMA', 'V3.2 multi-company ERP prototype for HR, attendance, payroll, accounting and operations.', null, null, '#383ac0'],
     ['Farm2Home', 'Web', 'FARM TO HOME', 'Responsive farm-to-home storefront with a shared cart, demo checkout and customer feedback.', 'https://farm2homemp2.netlify.app/', 'farm2home.png', '#3d6838'],
